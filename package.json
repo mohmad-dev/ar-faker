@@ -1,0 +1,55 @@
+{
+  "name": "@mohmad-dev/ar-faker",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic Arabic fake data generator for Egyptian and GCC names, cities, phones, addresses, and companies.",
+  "keywords": [
+    "arabic",
+    "faker",
+    "seed",
+    "testing",
+    "typescript",
+    "mena",
+    "egypt",
+    "gulf"
+  ],
+  "homepage": "https://github.com/mohmad-dev/ar-faker",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohmad-dev/ar-faker.git"
+  },
+  "license": "MIT",
+  "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
