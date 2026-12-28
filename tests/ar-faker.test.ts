@@ -43,3 +43,14 @@ describe('ar-faker deterministic generation', () => {
     expect(person.address).toContain(person.city);
   });
 });
+
+describe('ar-faker unknown country guard', () => {
+  it('throws RangeError instead of crashing or returning undefined', () => {
+    const faker = createArabicFaker({ seed: 1 });
+    for (const code of ['constructor', '__proto__', 'XX'] as never[]) {
+      expect(() => faker.city(code)).toThrow(RangeError);
+      expect(() => faker.phone(code)).toThrow(RangeError);
+      expect(() => faker.person(code)).toThrow(RangeError);
+    }
+  });
+});

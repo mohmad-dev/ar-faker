@@ -30,6 +30,19 @@ export interface FakeArabicPerson {
 
 const COUNTRIES: readonly ArabFakerCountry[] = ['EG', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM', 'JO'];
 
+function resolveCountry(country: ArabFakerCountry | undefined, rng: SeededRandom): ArabFakerCountry {
+  if (country === undefined) return rng.pick(COUNTRIES);
+  // Runtime guard for JS callers: an unknown code (including inherited
+  // Object.prototype names like "constructor") must fail loudly instead
+  // of crashing inside pick() or returning undefined from phone().
+  if (!COUNTRIES.includes(country)) {
+    throw new RangeError(
+      `Unsupported country '${country}', expected one of ${COUNTRIES.join(', ')}.`,
+    );
+  }
+  return country;
+}
+
 export class ArabicFaker {
   private readonly rng: SeededRandom;
 
@@ -53,12 +66,12 @@ export class ArabicFaker {
   }
 
   city(country?: ArabFakerCountry): string {
-    const code = country ?? this.rng.pick(COUNTRIES);
+    const code = resolveCountry(country, this.rng);
     return this.rng.pick(CITIES_BY_COUNTRY[code]);
   }
 
   phone(country?: ArabFakerCountry): string {
-    const code = country ?? this.rng.pick(COUNTRIES);
+    const code = resolveCountry(country, this.rng);
     switch (code) {
       case 'EG':
         return `+201${this.rng.pick(['0', '1', '2', '5'])}${this.rng.digits(8)}`;
@@ -91,7 +104,7 @@ export class ArabicFaker {
   }
 
   person(country?: ArabFakerCountry): FakeArabicPerson {
-    const resolvedCountry = country ?? this.rng.pick(COUNTRIES);
+    const resolvedCountry = resolveCountry(country, this.rng);
     const gender: Gender = this.rng.next() < 0.5 ? 'male' : 'female';
     const first = this.firstName(gender);
     const last = this.lastName();
