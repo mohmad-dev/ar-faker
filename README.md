@@ -34,6 +34,19 @@ seeded.company();   // "مجموعة النور للتقنية"
 seeded.phone('SA'); // "+9665..."
 ```
 
+## Fixture emails
+
+`email(): string` takes no arguments. It generates a lowercase ASCII username
+and uses only `example.com`, `example.org`, or `example.net`. The same seed
+and sequence of calls produce the same addresses.
+
+```js
+import { createArabicFaker } from '@mohmad-dev/ar-faker';
+
+const faker = createArabicFaker({ seed: 2026 });
+console.log(faker.email()); // user4366126820@example.com
+```
+
 ## Scripts
 
 ```bash

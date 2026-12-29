@@ -11,6 +11,21 @@ describe('ar-faker deterministic generation', () => {
     expect(a.address('SA')).toBe(b.address('SA'));
   });
 
+  it('generates reproducible ASCII emails only on reserved example domains', () => {
+    const emails = (seed: number) => {
+      const faker = createArabicFaker({ seed });
+      return Array.from({ length: 20 }, () => faker.email());
+    };
+
+    const sample = emails(2026);
+    expect(sample).toEqual(emails(2026));
+    expect(sample).not.toEqual(emails(2027));
+    expect(new Set(sample).size).toBeGreaterThan(1);
+    for (const address of sample) {
+      expect(address).toMatch(/^[a-z0-9]+@example\.(com|org|net)$/);
+    }
+  });
+
   it('generates realistic Arabic male and female names', () => {
     const faker = createArabicFaker({ seed: 10 });
     const male = faker.fullName('male');

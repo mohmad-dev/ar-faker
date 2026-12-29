@@ -28,6 +28,7 @@ export interface FakeArabicPerson {
   address: string;
 }
 
+const EMAIL_DOMAINS = ['example.com', 'example.org', 'example.net'] as const;
 const COUNTRIES: readonly ArabFakerCountry[] = ['EG', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM', 'JO'];
 
 function resolveCountry(country: ArabFakerCountry | undefined, rng: SeededRandom): ArabFakerCountry {
@@ -68,6 +69,10 @@ export class ArabicFaker {
   city(country?: ArabFakerCountry): string {
     const code = resolveCountry(country, this.rng);
     return this.rng.pick(CITIES_BY_COUNTRY[code]);
+  }
+
+  email(): string {
+    return `user${this.rng.digits(10)}@${this.rng.pick(EMAIL_DOMAINS)}`;
   }
 
   phone(country?: ArabFakerCountry): string {
